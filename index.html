@@ -142,7 +142,9 @@
       left: max(0px, var(--safe-left));
       right: max(6px, var(--safe-right));
       bottom: var(--taskbar-h);
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
     }
     body.admin-mode .desktop {
       top: calc(var(--topbar-h) + 54px);
@@ -157,9 +159,60 @@
       padding: 3px; border-radius: 2px; touch-action: none;
     }
     @media (max-width: 480px) {
-      .desktop .icon-wrapper {
-        width: 96px;
+      .desktop {
+        top: calc(var(--topbar-h) + 4px);
       }
+      .desktop .icon-wrapper {
+        width: 92px;
+      }
+    }
+    .desktop.compact-icons .icon-wrapper {
+      width: 92px;
+      padding: 2px;
+    }
+    .desktop.compact-icons .icon-art-box {
+      width: 40px;
+      height: 40px;
+    }
+    .desktop.compact-icons .icon-art-box .base-img,
+    .desktop.compact-icons .icon-art-box .dog-wildwest-icon,
+    .desktop.compact-icons .single-file-img {
+      width: 38px !important;
+      height: 38px !important;
+    }
+    .desktop.compact-icons .icon-art-box .custom-cover-badge {
+      width: 19px;
+      height: 19px;
+    }
+    .desktop.compact-icons .icon-wrapper span {
+      font-size: 10.5px;
+      line-height: 1.15;
+      margin-top: 2px;
+      padding: 0 2px;
+    }
+    .desktop.ultra-compact-icons .icon-wrapper {
+      width: 88px;
+      padding: 1px 2px;
+    }
+    .desktop.ultra-compact-icons .icon-art-box {
+      width: 34px;
+      height: 34px;
+    }
+    .desktop.ultra-compact-icons .icon-art-box .base-img,
+    .desktop.ultra-compact-icons .icon-art-box .dog-wildwest-icon,
+    .desktop.ultra-compact-icons .single-file-img {
+      width: 32px !important;
+      height: 32px !important;
+    }
+    .desktop.ultra-compact-icons .icon-art-box .custom-cover-badge {
+      width: 16px;
+      height: 16px;
+    }
+    .desktop.ultra-compact-icons .icon-wrapper span {
+      font-size: 10px;
+      line-height: 1.1;
+      margin-top: 1px;
+      padding: 0 2px;
     }
     .icon-wrapper.selected {
       background: rgba(0, 0, 128, 0.45); outline: 1px dotted #ffff00;
@@ -1967,26 +2020,25 @@
       const container = document.getElementById('desktopContainer');
       if (!container) return;
       container.innerHTML = '';
+      container.classList.remove('compact-icons', 'ultra-compact-icons');
 
       const rootItems = itemsData.filter(item => !item.parentId);
       rootItems.forEach((item, index) => {
         if (!item.pos) {
-          const col = Math.floor(index / 5);
-          const row = index % 5;
-          item.pos = { x: 6 + col * 94, y: 16 + row * 76 };
+          item.pos = { x: 6, y: 16 + index * 82 };
         }
       });
 
       const availH = container.clientHeight || (window.innerHeight - 70);
       const isNarrowMobile = window.innerWidth <= 480;
-      const estimatedIconHeight = 90;
+      const estimatedIconHeight = 86;
       const highestBottom = rootItems.reduce((maxB, item) => {
         const y = (item.pos && typeof item.pos.y === 'number') ? item.pos.y : 16;
         return Math.max(maxB, y + estimatedIconHeight);
       }, 0);
 
-      const useAutoGrid = isNarrowMobile || (!isAdmin && availH > 0 && highestBottom > availH);
-      const orderedItems = useAutoGrid
+      const useSingleColFit = !isAdmin && (isNarrowMobile || (availH > 0 && highestBottom > availH));
+      const orderedItems = useSingleColFit
         ? [...rootItems].sort((a, b) => {
             const ax = (a.pos && typeof a.pos.x === 'number') ? a.pos.x : 0;
             const bx = (b.pos && typeof b.pos.x === 'number') ? b.pos.x : 0;
@@ -1997,17 +2049,34 @@
           })
         : rootItems;
 
-      const rowStep = 94;
-      const maxRowsPerCol = Math.max(3, Math.min(5, Math.floor((availH - 12) / rowStep)));
-      const colStep = isNarrowMobile ? 99 : 112;
+      let rowStep = 84;
+      let topPad = 8;
+      let leftX = isNarrowMobile ? 4 : 6;
+
+      if (useSingleColFit) {
+        const count = Math.max(1, orderedItems.length);
+        const usableH = Math.max(240, availH - 12);
+        const rawSlotH = Math.floor(usableH / count);
+
+        if (rawSlotH < 74) {
+          container.classList.add('ultra-compact-icons');
+          topPad = 4;
+          rowStep = Math.max(62, rawSlotH);
+        } else if (rawSlotH < 88) {
+          container.classList.add('compact-icons');
+          topPad = 6;
+          rowStep = Math.max(74, rawSlotH);
+        } else {
+          topPad = 8;
+          rowStep = Math.min(88, rawSlotH);
+        }
+      }
 
       orderedItems.forEach((item, index) => {
         const el = createIconElement(item);
-        if (useAutoGrid) {
-          const col = Math.floor(index / maxRowsPerCol);
-          const row = index % maxRowsPerCol;
-          el.style.left = (6 + col * colStep) + "px";
-          el.style.top = (12 + row * rowStep) + "px";
+        if (useSingleColFit) {
+          el.style.left = leftX + "px";
+          el.style.top = (topPad + index * rowStep) + "px";
         } else {
           el.style.left = item.pos.x + "px";
           el.style.top = item.pos.y + "px";
