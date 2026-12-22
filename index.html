@@ -156,6 +156,11 @@
       color: white; text-shadow: 1px 1px 2px black;
       padding: 3px; border-radius: 2px; touch-action: none;
     }
+    @media (max-width: 480px) {
+      .desktop .icon-wrapper {
+        width: 96px;
+      }
+    }
     .icon-wrapper.selected {
       background: rgba(0, 0, 128, 0.45); outline: 1px dotted #ffff00;
     }
@@ -268,7 +273,7 @@
       top: var(--topbar-h) !important; left: 0 !important; transform: none !important;
       width: 100vw !important; max-width: 100vw !important;
       height: calc(100dvh - var(--taskbar-h) - var(--topbar-h)) !important;
-      z-index: 1500 !important; resize: none !important;
+      z-index: 1500; resize: none !important;
     }
     .win-modal.maximized .title-bar { cursor: default; }
 
@@ -472,6 +477,56 @@
       z-index: 20;
     }
 
+    .gallery-status-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 20, 20, 0.78);
+      z-index: 25;
+      padding: 16px;
+    }
+    .gallery-status-box {
+      background: #c0c0c0;
+      border: 2px outset #fff;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+      padding: 12px 16px;
+      max-width: 280px;
+      width: 100%;
+      text-align: center;
+      color: #111;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .win98-loader-bar {
+      width: 100%;
+      height: 14px;
+      background: #fff;
+      border: 2px inset #dfdfdf;
+      margin-bottom: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .win98-loader-chunk {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      width: 42%;
+      background: repeating-linear-gradient(
+        90deg,
+        #42586e 0px,
+        #42586e 8px,
+        #fff 8px,
+        #fff 10px
+      );
+      animation: win98-loading-slide 1.1s linear infinite;
+    }
+    @keyframes win98-loading-slide {
+      0% { left: -45%; }
+      100% { left: 105%; }
+    }
+
     .media-toolbar {
       display: flex; justify-content: space-between; align-items: center;
       margin-top: 6px; padding: 4px; background: #c0c0c0; border: 1px outset #fff; flex-wrap: wrap; gap: 4px;
@@ -619,6 +674,24 @@
       line-height: 1.4;
     }
   </style>
+  <script>
+    window.FALLBACK_ICONS = {
+      folder: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M4 12 h15 l4 5 h21 v23 h-40 Z' fill='%23f6d365' stroke='%235a4a24' stroke-width='2'/><rect x='4' y='19' width='40' height='21' fill='%23ffdf7e' stroke='%235a4a24' stroke-width='2'/></svg>",
+      photobooth: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><rect x='6' y='13' width='36' height='25' rx='3' fill='%23d9e6f2' stroke='%2342586e' stroke-width='2.2'/><path d='M16 13 l3-5 h10 l3 5' fill='%235a758e' stroke='%2342586e' stroke-width='2'/><circle cx='24' cy='25' r='8' fill='%2342586e' stroke='%23ffffff' stroke-width='2'/><circle cx='24' cy='25' r='3.5' fill='%23a6c8e0'/><circle cx='35' cy='18' r='2' fill='%23ffd700'/></svg>",
+      wildwest: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><rect x='5' y='10' width='28' height='26' rx='3' fill='%2342586e' stroke='%23222' stroke-width='2'/><polygon points='33,19 44,12 44,34 33,27' fill='%235a758e' stroke='%23222' stroke-width='2'/><polygon points='19,16 21,21 26,21 22,24 23,29 19,26 15,29 16,24 12,21 17,21' fill='%23ffd700'/></svg>",
+      disc: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><circle cx='24' cy='24' r='19' fill='%23d9e6f2' stroke='%2342586e' stroke-width='2'/><circle cx='24' cy='24' r='6' fill='%23c0c0c0' stroke='%2342586e' stroke-width='2'/></svg>",
+      media: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><rect x='6' y='8' width='36' height='32' fill='%23ffffff' stroke='%2342586e' stroke-width='2'/><polygon points='10,34 20,20 28,29 33,23 39,34' fill='%235a758e'/><circle cx='16' cy='16' r='3' fill='%23ffd700'/></svg>",
+      note: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><rect x='9' y='6' width='30' height='36' fill='%23fffde7' stroke='%2342586e' stroke-width='2'/><line x1='14' y1='16' x2='34' y2='16' stroke='%235a758e' stroke-width='2'/><line x1='14' y1='23' x2='34' y2='23' stroke='%235a758e' stroke-width='2'/><line x1='14' y1='30' x2='28' y2='30' stroke='%235a758e' stroke-width='2'/></svg>",
+      envelope: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><rect x='3' y='6' width='26' height='20' fill='%23fff' stroke='%2342586e' stroke-width='2'/><polyline points='3,7 16,17 29,7' fill='none' stroke='%2342586e' stroke-width='2'/></svg>",
+      gear: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='12' cy='12' r='8' fill='%23d9e6f2' stroke='%2342586e' stroke-width='2'/><circle cx='12' cy='12' r='3' fill='%2342586e'/></svg>",
+      win: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><rect x='2' y='3' width='9' height='8' fill='%2342586e'/><rect x='13' y='3' width='9' height='8' fill='%235a758e'/><rect x='2' y='13' width='9' height='8' fill='%235a758e'/><rect x='13' y='13' width='9' height='8' fill='%2342586e'/></svg>"
+    };
+    window.handleIconError = function(img, kind) {
+      if (!img) return;
+      img.onerror = null;
+      img.src = (window.FALLBACK_ICONS && window.FALLBACK_ICONS[kind]) || window.FALLBACK_ICONS.folder;
+    };
+  </script>
 </head>
 <body onclick="handleGlobalClick(event)">
 
@@ -682,7 +755,7 @@
     </div>
     <div class="window-body" style="padding: 10px; font-size: 12px; line-height: 1.5;">
       <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:10px;">
-        <img src="https://win98icons.alexmeub.com/icons/png/envelope_closed-0.png" width="32" height="32" style="flex-shrink:0;">
+        <img src="https://win98icons.alexmeub.com/icons/png/envelope_closed-0.png" width="32" height="32" style="flex-shrink:0;" onerror="handleIconError(this, 'envelope')">
         <div id="notifContentDisplay" style="white-space: pre-wrap; word-break: break-word; flex:1;"></div>
       </div>
       <div style="text-align:right; border-top:1px solid #dfdfdf; padding-top:8px;">
@@ -710,8 +783,8 @@
   </div>
 
   <!-- 管理員：通知彈窗設定視窗 -->
-  <div id="notif-config-win" class="window win-modal" style="max-width: 360px; z-index: 4000 !important;" onclick="event.stopPropagation()">
-    <div class="title-bar">
+  <div id="notif-config-win" class="window win-modal" style="max-width: 380px;" onclick="event.stopPropagation()">
+    <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text">✉️ 訊息通知設定</div>
       <div class="title-bar-controls">
         <button type="button" onmousedown="event.stopPropagation()" aria-label="Close" onclick="closeWindow('notif-config-win', event)"></button>
@@ -730,12 +803,20 @@
         <input type="number" id="cfgNotifDuration" min="0" max="120" style="width:70px; padding:2px;">
       </div>
       <div style="margin-bottom:6px;">
-        <span>通知標題：</span>
+        <span>通知標題（中文）：</span>
         <input type="text" id="cfgNotifTitle" style="width:100%; padding:2px;">
       </div>
+      <div style="margin-bottom:6px;">
+        <span>通知標題（英文，選填）：</span>
+        <input type="text" id="cfgNotifTitleEn" style="width:100%; padding:2px;">
+      </div>
+      <div style="margin-bottom:6px;">
+        <span>通知文字內容（中文）：</span>
+        <textarea id="cfgNotifContent" rows="4" style="width:100%; resize:vertical; padding:3px; font-family:inherit;"></textarea>
+      </div>
       <div style="margin-bottom:8px;">
-        <span>通知文字內容：</span>
-        <textarea id="cfgNotifContent" rows="5" style="width:100%; resize:vertical; padding:3px; font-family:inherit;"></textarea>
+        <span>通知文字內容（英文，選填）：</span>
+        <textarea id="cfgNotifContentEn" rows="3" style="width:100%; resize:vertical; padding:3px; font-family:inherit;"></textarea>
       </div>
       <div style="display:flex; justify-content:space-between; margin-top:8px;">
         <button type="button" onclick="testNotificationPopup()">⚡ 立即測試彈出</button>
@@ -748,7 +829,7 @@
   <div id="embedded-wildwest-win" class="window win-modal" onclick="event.stopPropagation()">
     <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text" id="wildwestWinTitle">
-        <img src="https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o" width="16" height="16" style="object-fit:contain;">
+        <img src="https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o" width="16" height="16" style="object-fit:contain;" onerror="handleIconError(this, 'wildwest')">
         <span>WINTER WILDWEST 視訊</span>
       </div>
       <div class="title-bar-controls">
@@ -773,17 +854,17 @@
     <ul>
       <li onclick="window.open('https://winterplaylist.netlify.app', '_blank'); toggleStartMenu(event);" id="menuItemCd">
         <span class="menu-custom-disc">
-          <img src="https://win98icons.alexmeub.com/icons/png/cd_drive-5.png" class="base-disc">
-          <img src="https://lh3.googleusercontent.com/d/1R3m2fbip6zXRkHx0ujIQtW4VcoOkDnax" class="badge-disc">
+          <img src="https://win98icons.alexmeub.com/icons/png/cd_drive-5.png" class="base-disc" onerror="handleIconError(this, 'disc')">
+          <img src="https://lh3.googleusercontent.com/d/1R3m2fbip6zXRkHx0ujIQtW4VcoOkDnax" class="badge-disc" onerror="this.style.display='none'">
         </span>
         <span><strong id="menuCdTxt">開啟 WINTER PLAYLIST</strong></span>
       </li>
       <li onclick="openWinterWildwestWindow(); toggleStartMenu(event);" id="menuItemWildwest">
-        <img src="https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o" width="18" height="18" style="object-fit:contain;">
+        <img src="https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o" width="18" height="18" style="object-fit:contain;" onerror="handleIconError(this, 'wildwest')">
         <span><strong id="menuWildTxt">進入 WINTER WILDWEST 視訊</strong></span>
       </li>
       <li onclick="window.open('https://happy-winter-photobooth.netlify.app/', '_blank'); toggleStartMenu(event);" id="menuItemPhotobooth">
-        <img src="assets/app/photobooth_icon.png" width="18" height="18" style="object-fit:contain;">
+        <img src="assets/app/photobooth_icon.png" width="18" height="18" style="object-fit:contain;" onerror="handleIconError(this, 'photobooth')">
         <span><strong id="menuPhotoboothTxt">開啟 WINTER Photobooth拍貼</strong></span>
       </li>
       <hr style="margin: 4px 0;">
@@ -792,14 +873,14 @@
     <hr style="margin: 4px 0;">
     <ul>
       <li onclick="toggleAdmin(event); toggleStartMenu(event);" id="menuItemAdmin">
-        <img src="https://win98icons.alexmeub.com/icons/png/settings_gear-4.png" width="16" height="16">
+        <img src="https://win98icons.alexmeub.com/icons/png/settings_gear-4.png" width="16" height="16" onerror="handleIconError(this, 'gear')">
         <span id="menuAdminTxt">切換管理員模式</span>
       </li>
     </ul>
   </div>
 
-  <div id="move-modal-win" class="window win-modal" style="max-width: 320px; z-index: 4000 !important;" onclick="event.stopPropagation()">
-    <div class="title-bar">
+  <div id="move-modal-win" class="window win-modal" style="max-width: 320px;" onclick="event.stopPropagation()">
+    <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text" id="moveModalTitle">📦 移動項目至...</div>
       <div class="title-bar-controls">
         <button type="button" onmousedown="event.stopPropagation()" aria-label="Close" onclick="closeWindow('move-modal-win', event)"></button>
@@ -811,8 +892,8 @@
     </div>
   </div>
 
-  <div id="start-config-win" class="window win-modal" style="max-width: 320px; z-index: 4000 !important;" onclick="event.stopPropagation()">
-    <div class="title-bar">
+  <div id="start-config-win" class="window win-modal" style="max-width: 320px;" onclick="event.stopPropagation()">
+    <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text">⭐ 自訂開始選單項目</div>
       <div class="title-bar-controls">
         <button type="button" onmousedown="event.stopPropagation()" aria-label="Close" onclick="closeWindow('start-config-win', event)"></button>
@@ -888,6 +969,20 @@
         <iframe id="galleryIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
         <video id="galleryVideo" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" style="display:none;"></video>
 
+        <div class="gallery-status-overlay" id="galleryLoadingOverlay">
+          <div class="gallery-status-box">
+            <div class="win98-loader-bar"><div class="win98-loader-chunk"></div></div>
+            <div id="galleryLoadingTxt">載入中...</div>
+          </div>
+        </div>
+        <div class="gallery-status-overlay" id="galleryErrorOverlay">
+          <div class="gallery-status-box">
+            <div style="font-size:18px; margin-bottom:4px;">⚠️</div>
+            <div id="galleryErrorTxt" style="margin-bottom:8px;">無法載入媒體檔案，請檢查網路連線或檔案路徑。</div>
+            <button type="button" id="galleryRetryBtn" onclick="retryActiveGalleryItem(event)">重新載入</button>
+          </div>
+        </div>
+
         <div class="zoom-badge-hint" id="photoZoomHint">滾輪／雙指可縮放、按住可拖曳</div>
       </div>
 
@@ -914,7 +1009,7 @@
         <span style="font-weight:bold; font-size:12px;" id="photoSaveModalFileName">photo.jpg</span>
         <button type="button" onclick="closePhotoSaveModal(event)" style="font-size:10px; padding:1px 5px;">✕</button>
       </div>
-      <img id="photoSaveModalImg" src="" alt="Save Image">
+      <img id="photoSaveModalImg" src="" alt="Save Image" onerror="handleIconError(this, 'media')">
       <div class="modal-hint" id="photoSaveModalHint">📱 手機請長按圖片選擇「儲存影像」或「加入照片」<br>💻 電腦請在圖片上按右鍵選擇「另存圖片」</div>
       <button type="button" onclick="closePhotoSaveModal(event)" style="padding:2px 14px; font-weight:bold;">關閉 (Close)</button>
     </div>
@@ -923,7 +1018,7 @@
   <div class="taskbar">
     <div class="taskbar-left">
       <button type="button" onclick="toggleStartMenu(event)" style="font-weight:bold; display:flex; align-items:center; gap:4px; height:26px; padding:0 6px;">
-        <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" width="16" height="16"> WINTER
+        <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" width="16" height="16" onerror="handleIconError(this, 'win')"> WINTER
       </button>
       <div id="taskbarItems" style="display:flex; gap:3px; align-items:center;"></div>
     </div>
@@ -1015,6 +1110,7 @@
       }
     };
 
+    let currentOpenNoteId = null;
     const I18N = {
       "zh-TW": {
         badge: "TW",
@@ -1056,7 +1152,10 @@
         zoomHint: "滾輪／雙指可縮放、按住可拖曳",
         albumTracks: "曲目清單：",
         wildwestTitle: "WINTER WILDWEST 視訊",
-        saveModalHint: "📱 手機請長按圖片選擇「儲存影像」或「加入照片」<br>💻 電腦請在圖片上按右鍵選擇「另存圖片」"
+        saveModalHint: "📱 手機請長按圖片選擇「儲存影像」或「加入照片」<br>💻 電腦請在圖片上按右鍵選擇「另存圖片」",
+        loadingMedia: "載入中...",
+        mediaLoadError: "無法載入媒體檔案，請檢查網路連線或檔案路徑。",
+        retryLoad: "重新載入"
       },
       "en": {
         badge: "EN",
@@ -1098,7 +1197,10 @@
         zoomHint: "Scroll/pinch to zoom, drag to pan",
         albumTracks: "Track List:",
         wildwestTitle: "WINTER WILDWEST Video Call",
-        saveModalHint: "📱 Long-press the image to Save to Photos<br>💻 Right-click the image to Save As"
+        saveModalHint: "📱 Long-press the image to Save to Photos<br>💻 Right-click the image to Save As",
+        loadingMedia: "Loading...",
+        mediaLoadError: "Unable to load media. Please check your connection or file path.",
+        retryLoad: "Retry"
       }
     };
 
@@ -1110,15 +1212,19 @@
     }
 
     function getItemDisplayName(item) {
-      if (ITEM_NAMES_I18N[item.id] && ITEM_NAMES_I18N[item.id][currentLang]) {
-        return cleanCopySuffix(ITEM_NAMES_I18N[item.id][currentLang]);
+      if (!item) return "";
+      if (currentLang === "en") {
+        const enName = (item.name_en && item.name_en.trim()) || (ITEM_NAMES_I18N[item.id] && ITEM_NAMES_I18N[item.id].en);
+        if (enName) return cleanCopySuffix(enName);
       }
       return cleanCopySuffix(item.name);
     }
 
     function getItemDisplayContent(item) {
-      if (NOTE_CONTENT_I18N[item.id] && NOTE_CONTENT_I18N[item.id][currentLang]) {
-        return NOTE_CONTENT_I18N[item.id][currentLang];
+      if (!item) return "";
+      if (currentLang === "en") {
+        const enContent = (item.content_en && item.content_en.trim()) || (NOTE_CONTENT_I18N[item.id] && NOTE_CONTENT_I18N[item.id].en);
+        if (enContent) return enContent;
       }
       return item.content || "";
     }
@@ -1130,7 +1236,9 @@
         "delay": 3,
         "duration": 8,
         "title": "✉️ 來自 WINTER 的新訊息",
-        "content": "歡迎來到專屬於金旼炡WINTER的電腦空間⭐️\n點擊資料夾查看更多資訊!!\n\nWelcome to WINTER's computer space⭐️\nClick the folder to see more information!!"
+        "title_en": "✉️ New message from WINTER",
+        "content": "歡迎來到專屬於金旼炡WINTER的電腦空間⭐️\n點擊資料夾查看更多資訊!!\n\nWelcome to WINTER's computer space⭐️\nClick the folder to see more information!!",
+        "content_en": "Welcome to WINTER's retro computer space⭐️\nClick on the folders to explore more information!!"
       },
       "startMenuVisibleIds": [
         "l1",
@@ -1144,6 +1252,7 @@
           "parentId": null,
           "type": "wildwest_standalone",
           "name": "WINTER WILDWEST 視訊",
+          "name_en": "WINTER WILDWEST Video Call",
           "iconType": "pure",
           "icon": "https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o",
           "coverBadge": "",
@@ -1158,6 +1267,7 @@
           "parentId": null,
           "type": "cd_standalone",
           "name": "WINTER PLAYLIST",
+          "name_en": "WINTER PLAYLIST",
           "iconType": "cover",
           "icon": "https://win98icons.alexmeub.com/icons/png/cd_drive-5.png",
           "coverBadge": "https://lh3.googleusercontent.com/d/1R3m2fbip6zXRkHx0ujIQtW4VcoOkDnax",
@@ -1172,6 +1282,7 @@
           "parentId": null,
           "type": "photobooth_standalone",
           "name": "WINTER Photobooth拍貼",
+          "name_en": "WINTER Photobooth",
           "iconType": "pure",
           "icon": "assets/app/photobooth_icon.png",
           "coverBadge": "",
@@ -1186,8 +1297,10 @@
           "parentId": "folder_1789230959703",
           "type": "note",
           "name": "生咖基本應援物",
+          "name_en": "Basic Support Goods",
           "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
           "content": "基本應援物\r\n1/1生日當天  100份\r\nL夾-生日款\r\nA4海報-生日款\r\n小卡*2-生日款\r\n人生四格\r\n——————————\r\n1/2與1/3兩天各50份\r\nL夾\r\nA4海報\r\n小卡*2\r\n人生四格",
+          "content_en": "Basic Support Goods\r\n1/1 Birthday — 100 sets\r\nL-Folder (Birthday Ver.)\r\nA4 Poster (Birthday Ver.)\r\nPhotocard x2 (Birthday Ver.)\r\n4-Cut Photo\r\n——————————\r\n1/2 & 1/3 — 50 sets per day\r\nL-Folder\r\nA4 Poster\r\nPhotocard x2\r\n4-Cut Photo",
           "pos": {
             "x": 6,
             "y": 244
@@ -1198,6 +1311,7 @@
           "parentId": null,
           "type": "link",
           "name": "生咖網站",
+          "name_en": "BdayCafe Website",
           "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M10 4 h20 l10 10 v30 h-30 Z' fill='%23ffffff' stroke='%23000000' stroke-width='2'/><path d='M30 4 v10 h10' fill='%23dfdfdf' stroke='%23000000' stroke-width='2'/><text x='13' y='35' font-family='Arial Black, sans-serif' font-size='22' font-weight='bold' fill='%230000ff'>W</text></svg>",
           "url": "https://wintertst0101.netlify.app/",
           "pos": {
@@ -1210,6 +1324,7 @@
           "parentId": null,
           "type": "folder",
           "name": "Lucky Draw",
+          "name_en": "Lucky Draw",
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
@@ -1223,6 +1338,7 @@
           "parentId": null,
           "type": "folder",
           "name": "生咖應援物",
+          "name_en": "Support Goods",
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
@@ -1236,6 +1352,7 @@
           "parentId": null,
           "type": "folder",
           "name": "生咖資訊",
+          "name_en": "Bday Cafe Info",
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
@@ -1249,8 +1366,10 @@
           "parentId": "folder_1789230844971",
           "type": "note",
           "name": "Lucky Draw說明",
+          "name_en": "Lucky Draw Rules",
           "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
           "content": "🎁 Lucky Draw抽獎\r\n01.01｜生日限定・限量 100 份\r\n01.02–01.03｜每日限量 50 份\r\n憑號碼牌領取入場應援禮＋抽獎券，領取抽獎券後，即可於所屬入場梯次進行抽獎。\r\n三天共用同一獎池，( )內數字代表獎品總量。",
+          "content_en": "🎁 Lucky Draw\r\n01.01｜Birthday Special・100 sets\r\n01.02–01.03｜50 sets per day\r\nPresent your number ticket to receive your admission gift + raffle ticket, then draw anytime during your session.\r\nAll three days share the same prize pool; numbers in ( ) indicate total prize quantities.",
           "pos": {
             "x": 144,
             "y": 144
@@ -1261,6 +1380,7 @@
           "parentId": "folder_1789233534244",
           "type": "video",
           "name": "Winter is coming",
+          "name_en": "Winter is coming",
           "icon": "assets/photo/poster_black.png",
           "content": "",
           "url": "",
@@ -1275,6 +1395,7 @@
           "parentId": "folder_1789233534244",
           "type": "image",
           "name": "生咖資訊",
+          "name_en": "Bday Cafe Info",
           "icon": "assets/photo/1bday_information.png",
           "content": "",
           "url": "",
@@ -1289,6 +1410,7 @@
           "parentId": "folder_1789230959703",
           "type": "image",
           "name": "生咖基本應援物",
+          "name_en": "Basic Support Goods",
           "icon": "assets/photo/basic0101_0103.png",
           "content": "",
           "url": "",
@@ -1303,8 +1425,10 @@
           "parentId": "folder_1789233534244",
           "type": "note",
           "name": "生咖資訊",
+          "name_en": "Bday Cafe Guide",
           "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
           "content": "【 WINTER BIRTHDAY PROJECT ｜活動入場指南 】\r\n📍 活動地點\r\ncafe noote\r\n新北市板橋區文化路二段 182 巷 3 弄 99 號\r\n捷運江子翠站 3 號出口，步行約 1 分鐘\r\n\r\n🗓️ 活動日期\r\n01.01（五）11:00–19:00\r\n01.02（六）11:00–19:00\r\n01.03（日）11:00–17:00（最後入場 16:00）\r\n\r\n🎫 入場方式\r\n不接受預約，採現場領取號碼牌制。\r\n號碼牌須本人親自領取，每人限領一張，不開放代領及重複取號。\r\n整點入場，每梯次最多 15 人，活動時間為 50 分鐘，請於所屬梯次入場時間前 10 分鐘回到現場排隊。\r\n\r\n⏰ 過號\r\n入場時間後 10 分鐘內抵達仍可入場；超過 10 分鐘視為過號，依剩餘名額順延一次。\r\n順延入場時，入場應援禮及抽獎券依當下剩餘數量發放，不另外保留。\r\n\r\n☕ 消費方式\r\n每人低消為一杯飲品＋一份甜點。\r\n店家僅收現金，請大家提前備妥現金！\r\n\r\n🎁 入場應援禮\r\n01.01｜生日限定・限量 100 份\r\n01.02–01.03｜每日限量 50 份\r\n完成點餐後，憑號碼牌領取入場應援禮＋抽獎券（抽獎券另附），抽獎不限時段，梯次內找工作人員就能抽！\r\n\r\n即使當日入場應援禮已全數送出，仍歡迎大家消費入場、拍照留念，此時低消將調整為一杯飲品。\r\n\r\n🔗 完整活動入場須知及常見問題 FAQ，請至生咖網站查看！\r\n\r\n謝謝大家的理解與配合，也期待每一位來到這裡的朋友，都能帶走一份屬於 WINTER 的美好生日回憶。",
+          "content_en": "【 WINTER BIRTHDAY PROJECT ｜ Admission Guide 】\r\n📍 Venue\r\ncafe noote\r\nNo. 99, Aly. 3, Ln. 182, Sec. 2, Wenhua Rd., Banqiao Dist., New Taipei City\r\nMRT Jiangzicui Station Exit 3 (~1 min walk)\r\n\r\n🗓️ Dates & Hours\r\n01.01 (Fri) 11:00–19:00\r\n01.02 (Sat) 11:00–19:00\r\n01.03 (Sun) 11:00–17:00 (Last entry 16:00)\r\n\r\n🎫 Entry Rules\r\nNo reservations; on-site number tickets only.\r\nMust be claimed in person (1 ticket per person; no proxy or duplicate tickets).\r\nHourly entry, max 15 guests per 50-minute session. Please queue 10 minutes before your session.\r\n\r\n⏰ Late Arrival\r\nArrivals within 10 mins after entry time may enter; over 10 mins counts as a missed number and is deferred once based on remaining slots.\r\nAdmission gifts and raffle tickets for deferred entries depend on remaining stock and are not reserved.\r\n\r\n☕ Minimum Order\r\n1 drink + 1 dessert per person.\r\nCash only — please prepare cash in advance!\r\n\r\n🎁 Admission Gifts\r\n01.01｜Birthday Special・100 sets\r\n01.02–01.03｜50 sets per day\r\nAfter ordering, present your number ticket to receive your gift set + raffle ticket. You may draw anytime during your session!\r\n\r\nEven after daily gifts run out, you are still welcome to visit, order, and take photos (minimum order adjusts to 1 drink).\r\n\r\n🔗 For full entry guidelines and FAQ, please visit the Bday Cafe Website!\r\n\r\nThank you for your understanding and support. We hope everyone leaves with wonderful birthday memories of WINTER!",
           "url": "",
           "mediaUrl": "",
           "pos": {
@@ -1317,6 +1441,7 @@
           "parentId": "folder_1789230844971",
           "type": "image",
           "name": "Lucky Draw獎品",
+          "name_en": "Lucky Draw Prizes",
           "icon": "assets/photo/luckydraw.png",
           "content": "",
           "url": "",
@@ -1331,6 +1456,7 @@
           "parentId": "folder_1789230844971",
           "type": "folder",
           "name": "手幅",
+          "name_en": "Slogans",
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
@@ -1344,6 +1470,7 @@
           "parentId": "folder_1797666611041",
           "type": "image",
           "name": "Saddle Up手幅",
+          "name_en": "Saddle Up Slogan",
           "icon": "assets/photo/saddleup_cheering_kit.png",
           "content": "",
           "url": "",
@@ -1358,6 +1485,7 @@
           "parentId": "folder_1797666611041",
           "type": "image",
           "name": "Serenade手幅",
+          "name_en": "Serenade Slogan",
           "icon": "assets/photo/serenade_cheering_kit.png",
           "content": "",
           "url": "",
@@ -1372,6 +1500,7 @@
           "parentId": "folder_1789230844971",
           "type": "folder",
           "name": "CD PLAYLIST",
+          "name_en": "CD PLAYLIST",
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
@@ -1385,6 +1514,7 @@
           "parentId": "copy_1797666793773_777",
           "type": "image",
           "name": "WINTER CD PLAYLIST",
+          "name_en": "WINTER CD PLAYLIST",
           "icon": "assets/photo/post_cdplaylist.png",
           "content": "",
           "url": "",
@@ -1399,6 +1529,7 @@
           "parentId": "copy_1797666793773_777",
           "type": "video",
           "name": "WINTER SOLO CD",
+          "name_en": "WINTER SOLO CD",
           "icon": "assets/photo/bluescd/WINTER SOLO CD內_wide_1920x1080.jpg",
           "content": "",
           "url": "",
@@ -1413,6 +1544,7 @@
           "parentId": "copy_1797666793773_777",
           "type": "video",
           "name": "WINTER Blues CD",
+          "name_en": "WINTER Blues CD",
           "icon": "assets/photo/bluescd/WINTER BluesCD內_wide_1920x1080.jpg",
           "content": "",
           "url": "",
@@ -1427,6 +1559,7 @@
           "parentId": "folder_1789230844971",
           "type": "folder",
           "name": "年曆",
+          "name_en": "Calendar",
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
@@ -1440,6 +1573,7 @@
           "parentId": "folder_1797667243484",
           "type": "image",
           "name": "2027年曆",
+          "name_en": "2027 Calendar",
           "icon": "assets/photo/calendar.png",
           "content": "",
           "url": "",
@@ -1454,6 +1588,7 @@
           "parentId": "folder_1789230844971",
           "type": "folder",
           "name": "寫真集套組",
+          "name_en": "Photobook Set",
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
@@ -1467,6 +1602,7 @@
           "parentId": "folder_1797667701048",
           "type": "image",
           "name": "寫真集套組",
+          "name_en": "Photobook Set",
           "icon": "assets/photo/photobook_set.png",
           "content": "",
           "url": "",
@@ -1481,6 +1617,7 @@
           "parentId": "copy_1797666793773_777",
           "type": "cd_standalone",
           "name": "WINTER PLAYLIST",
+          "name_en": "WINTER PLAYLIST",
           "iconType": "cover",
           "icon": "https://win98icons.alexmeub.com/icons/png/cd_drive-5.png",
           "coverBadge": "https://lh3.googleusercontent.com/d/1R3m2fbip6zXRkHx0ujIQtW4VcoOkDnax",
@@ -1493,7 +1630,7 @@
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_96";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_97";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));
@@ -1555,6 +1692,9 @@
       setTxt('downloadPhotoTxt', t.downloadPhoto);
       setTxt('photoZoomHint', t.zoomHint);
       setTxt('albumTracksListLabel', t.albumTracks);
+      setTxt('galleryLoadingTxt', t.loadingMedia);
+      setTxt('galleryErrorTxt', t.mediaLoadError);
+      setTxt('galleryRetryBtn', t.retryLoad);
 
       const wildTitleSpan = document.querySelector('#wildwestWinTitle span');
       if (wildTitleSpan) wildTitleSpan.innerText = t.wildwestTitle;
@@ -1564,7 +1704,33 @@
 
       renderDesktop();
       renderStartMenu();
-      if (currentOpenFolderId) renderFolderContent(currentOpenFolderId);
+      if (currentOpenFolderId) {
+        const openFolder = itemsData.find(i => i.id === currentOpenFolderId);
+        if (openFolder) {
+          document.getElementById('folderTitle').innerText = `📁 ${getItemDisplayName(openFolder)}`;
+        }
+        renderFolderContent(currentOpenFolderId);
+      }
+      if (currentOpenNoteId) {
+        const noteWin = document.getElementById('note-viewer-win');
+        const openNote = itemsData.find(i => i.id === currentOpenNoteId);
+        if (noteWin && noteWin.style.display === 'block' && openNote) {
+          document.getElementById('noteViewerTitle').innerText = `📝 ${getItemDisplayName(openNote)}`;
+          document.getElementById('noteViewerScrollBox').innerText = getItemDisplayContent(openNote);
+        }
+      }
+      const gWin = document.getElementById('media-gallery-win');
+      if (gWin && gWin.style.display === 'block' && currentGalleryIndex >= 0 && currentGalleryIndex < activeGalleryPlaylist.length) {
+        const activeItem = activeGalleryPlaylist[currentGalleryIndex];
+        const hasMultiple = activeGalleryPlaylist.length > 1;
+        const countText = hasMultiple ? ` (${currentGalleryIndex + 1}/${activeGalleryPlaylist.length})` : '';
+        const prefixIcon = activeItem.type === 'video' ? '🎬' : '🖼️';
+        document.getElementById('galleryViewerTitle').innerText = `${prefixIcon} ${getItemDisplayName(activeItem)}${countText}`;
+      }
+      const notifWin = document.getElementById('notification-modal-win');
+      if (notifWin && notifWin.style.display === 'block') {
+        updateNotificationDisplayText();
+      }
     }
 
     function toggleLangMenu(e) {
@@ -1755,7 +1921,13 @@
       } else {
         function cloneRecursive(origItem, pId) {
           const newId = "copy_" + Date.now() + "_" + Math.floor(Math.random()*1000);
-          const cloned = { ...origItem, id: newId, parentId: pId, name: cleanCopySuffix(origItem.name) };
+          const cloned = {
+            ...origItem,
+            id: newId,
+            parentId: pId,
+            name: cleanCopySuffix(origItem.name),
+            name_en: origItem.name_en ? cleanCopySuffix(origItem.name_en) : (origItem.name_en || "")
+          };
           if (cloned.pos) cloned.pos = { x: cloned.pos.x + 24, y: cloned.pos.y + 24 };
           itemsData.push(cloned);
           const children = itemsData.filter(i => i.parentId === origItem.id);
@@ -1793,17 +1965,53 @@
 
     function renderDesktop() {
       const container = document.getElementById('desktopContainer');
+      if (!container) return;
       container.innerHTML = '';
 
-      itemsData.filter(item => !item.parentId).forEach((item, index) => {
+      const rootItems = itemsData.filter(item => !item.parentId);
+      rootItems.forEach((item, index) => {
         if (!item.pos) {
           const col = Math.floor(index / 5);
           const row = index % 5;
           item.pos = { x: 6 + col * 94, y: 16 + row * 76 };
         }
+      });
+
+      const availH = container.clientHeight || (window.innerHeight - 70);
+      const isNarrowMobile = window.innerWidth <= 480;
+      const estimatedIconHeight = 90;
+      const highestBottom = rootItems.reduce((maxB, item) => {
+        const y = (item.pos && typeof item.pos.y === 'number') ? item.pos.y : 16;
+        return Math.max(maxB, y + estimatedIconHeight);
+      }, 0);
+
+      const useAutoGrid = isNarrowMobile || (!isAdmin && availH > 0 && highestBottom > availH);
+      const orderedItems = useAutoGrid
+        ? [...rootItems].sort((a, b) => {
+            const ax = (a.pos && typeof a.pos.x === 'number') ? a.pos.x : 0;
+            const bx = (b.pos && typeof b.pos.x === 'number') ? b.pos.x : 0;
+            const ay = (a.pos && typeof a.pos.y === 'number') ? a.pos.y : 0;
+            const by = (b.pos && typeof b.pos.y === 'number') ? b.pos.y : 0;
+            if (Math.abs(ax - bx) > 40) return ax - bx;
+            return ay - by;
+          })
+        : rootItems;
+
+      const rowStep = 94;
+      const maxRowsPerCol = Math.max(3, Math.min(5, Math.floor((availH - 12) / rowStep)));
+      const colStep = isNarrowMobile ? 99 : 112;
+
+      orderedItems.forEach((item, index) => {
         const el = createIconElement(item);
-        el.style.left = item.pos.x + "px";
-        el.style.top = item.pos.y + "px";
+        if (useAutoGrid) {
+          const col = Math.floor(index / maxRowsPerCol);
+          const row = index % maxRowsPerCol;
+          el.style.left = (6 + col * colStep) + "px";
+          el.style.top = (12 + row * rowStep) + "px";
+        } else {
+          el.style.left = item.pos.x + "px";
+          el.style.top = item.pos.y + "px";
+        }
         bindDragAndClick(el, item);
         container.appendChild(el);
       });
@@ -1817,35 +2025,36 @@
 
       let iconHtml = "";
       if (item.type === 'wildwest_standalone') {
-        iconHtml = `<div class="icon-art-box"><img src="${item.icon || ICON_DOG_PONYO}" class="dog-wildwest-icon"></div>`;
+        iconHtml = `<div class="icon-art-box"><img src="${item.icon || ICON_DOG_PONYO}" class="dog-wildwest-icon" onerror="handleIconError(this, 'wildwest')"></div>`;
       } else if (item.type === 'photobooth_standalone') {
-        iconHtml = `<div class="icon-art-box"><img src="${item.icon || ICON_PHOTOBOOTH}" class="base-img"></div>`;
+        iconHtml = `<div class="icon-art-box"><img src="${item.icon || ICON_PHOTOBOOTH}" class="base-img" onerror="handleIconError(this, 'photobooth')"></div>`;
       } else if (item.type === 'cd_standalone' || item.type === 'album') {
         if (item.coverBadge) {
           iconHtml = `
             <div class="icon-art-box">
-              <img src="${ICON_DISC_DRIVE}" class="base-img">
+              <img src="${ICON_DISC_DRIVE}" class="base-img" onerror="handleIconError(this, 'disc')">
               <img src="${item.coverBadge}" class="custom-cover-badge" onerror="this.style.display='none'">
             </div>
           `;
         } else {
-          iconHtml = `<div class="icon-art-box"><img src="${ICON_DISC_DRIVE}" class="base-img"></div>`;
+          iconHtml = `<div class="icon-art-box"><img src="${ICON_DISC_DRIVE}" class="base-img" onerror="handleIconError(this, 'disc')"></div>`;
         }
       } else if (item.type === 'folder') {
         if (item.coverBadge) {
           iconHtml = `
             <div class="icon-art-box">
-              <img src="${ICON_FOLDER_DEFAULT}" class="base-img">
+              <img src="${ICON_FOLDER_DEFAULT}" class="base-img" onerror="handleIconError(this, 'folder')">
               <img src="${item.coverBadge}" class="custom-cover-badge" onerror="this.style.display='none'">
             </div>
           `;
         } else {
-          iconHtml = `<div class="icon-art-box"><img src="${ICON_FOLDER_DEFAULT}" class="base-img"></div>`;
+          iconHtml = `<div class="icon-art-box"><img src="${ICON_FOLDER_DEFAULT}" class="base-img" onerror="handleIconError(this, 'folder')"></div>`;
         }
       } else {
         const displayIcon = (item.type === 'image' && item.mediaUrl) ? item.mediaUrl : (item.icon || ICON_FOLDER_DEFAULT);
         const mediaClass = (item.type === 'image' || item.type === 'video') ? 'is-media-thumb' : '';
-        iconHtml = `<img src="${displayIcon}" class="single-file-img ${mediaClass}" style="width:42px; height:42px; object-fit:contain;" onerror="this.src='${ICON_FOLDER_DEFAULT}'">`;
+        const fallbackKind = (item.type === 'image' || item.type === 'video') ? 'media' : (item.type === 'note' ? 'note' : 'folder');
+        iconHtml = `<img src="${displayIcon}" class="single-file-img ${mediaClass}" style="width:42px; height:42px; object-fit:contain;" onerror="handleIconError(this, '${fallbackKind}')">`;
       }
 
       const checkHtml = `<input type="checkbox" class="icon-select-check" ${isSelected ? 'checked' : ''} onclick="selectItem('${item.id}', event)">`;
@@ -1857,17 +2066,24 @@
       let isDragging = false;
       let startX = 0, startY = 0, origX = 0, origY = 0;
       let hasMoved = false;
+      let lastTouchTime = 0;
 
       function onPointerDown(e) {
         if (e.target.classList.contains('icon-select-check')) return;
-        if (e.button && e.button !== 0) return;
+        const isTouch = e.type === 'touchstart';
+        if (isTouch) {
+          lastTouchTime = Date.now();
+        } else {
+          if (Date.now() - lastTouchTime < 600) return;
+          if (e.button && e.button !== 0) return;
+        }
 
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const clientX = isTouch ? e.touches[0].clientX : e.clientX;
+        const clientY = isTouch ? e.touches[0].clientY : e.clientY;
         startX = clientX;
         startY = clientY;
-        origX = item.pos ? item.pos.x : parseInt(el.style.left) || 6;
-        origY = item.pos ? item.pos.y : parseInt(el.style.top) || 16;
+        origX = parseInt(el.style.left, 10) || (item.pos ? item.pos.x : 6);
+        origY = parseInt(el.style.top, 10) || (item.pos ? item.pos.y : 16);
         hasMoved = false;
 
         if (isAdmin) isDragging = true;
@@ -1892,14 +2108,17 @@
           }
         }
 
-        function onPointerUp(upEvent) {
-          window.removeEventListener('mousemove', onPointerMove);
-          window.removeEventListener('mouseup', onPointerUp);
-          window.removeEventListener('touchmove', onPointerMove);
-          window.removeEventListener('touchend', onPointerUp);
+        function onPointerUp() {
+          if (isTouch) {
+            window.removeEventListener('touchmove', onPointerMove);
+            window.removeEventListener('touchend', onPointerUp);
+          } else {
+            window.removeEventListener('mousemove', onPointerMove);
+            window.removeEventListener('mouseup', onPointerUp);
+          }
 
           if (isDragging && hasMoved) {
-            item.pos = { x: parseInt(el.style.left), y: parseInt(el.style.top) };
+            item.pos = { x: parseInt(el.style.left, 10), y: parseInt(el.style.top, 10) };
             saveState();
           } else if (!hasMoved) {
             if (isAdmin) {
@@ -1913,10 +2132,13 @@
           isDragging = false;
         }
 
-        window.addEventListener('mousemove', onPointerMove);
-        window.addEventListener('mouseup', onPointerUp);
-        window.addEventListener('touchmove', onPointerMove, { passive: true });
-        window.addEventListener('touchend', onPointerUp);
+        if (isTouch) {
+          window.addEventListener('touchmove', onPointerMove, { passive: true });
+          window.addEventListener('touchend', onPointerUp);
+        } else {
+          window.addEventListener('mousemove', onPointerMove);
+          window.addEventListener('mouseup', onPointerUp);
+        }
       }
 
       el.addEventListener('mousedown', onPointerDown);
@@ -1924,6 +2146,7 @@
     }
 
     function openNoteViewerWindow(item) {
+      currentOpenNoteId = item.id;
       const titleEl = document.getElementById('noteViewerTitle');
       const bodyBox = document.getElementById('noteViewerScrollBox');
       if (titleEl) titleEl.innerText = `📝 ${getItemDisplayName(item)}`;
@@ -1976,9 +2199,10 @@
       showItems.forEach(item => {
         const li = document.createElement('li');
         const iconSrc = (item.type === 'image' && item.mediaUrl) ? item.mediaUrl : (item.icon || ICON_FOLDER_DEFAULT);
+        const fallbackKind = (item.type === 'image' || item.type === 'video') ? 'media' : (item.type === 'note' ? 'note' : 'folder');
         const displayName = getItemDisplayName(item);
         li.title = `開啟 ${displayName}`;
-        li.innerHTML = `<img src="${iconSrc}" width="18" height="18" style="object-fit:contain;"> <span>${displayName}</span>`;
+        li.innerHTML = `<img src="${iconSrc}" width="18" height="18" style="object-fit:contain;" onerror="handleIconError(this, '${fallbackKind}')"> <span>${displayName}</span>`;
         li.onclick = (e) => {
           e.stopPropagation();
           toggleStartMenu();
@@ -2030,8 +2254,9 @@
 
     function createFolderWithCoverChoice(parentId = null, e) {
       if (e) e.stopPropagation();
-      const name = prompt("請輸入資料夾名稱：", "新資料夾");
+      const name = prompt("請輸入資料夾名稱（中文）：", "新資料夾");
       if (!name) return;
+      const nameEn = prompt("請輸入資料夾英文名稱（選填，留空則使用中文名稱）：", "");
 
       const choice = prompt("請選擇資料夾樣式：\n1. 經典黃色資料夾\n2. 黃色資料夾＋右下角封面圖片", "1");
       let iconType = "pure";
@@ -2047,7 +2272,8 @@
         id: "folder_" + Date.now(),
         parentId: parentId,
         type: "folder",
-        name: name,
+        name: cleanCopySuffix(name),
+        name_en: nameEn ? cleanCopySuffix(nameEn) : "",
         iconType: iconType,
         icon: ICON_FOLDER_DEFAULT,
         coverBadge: coverBadge,
@@ -2061,8 +2287,9 @@
 
     function createAlbumWithCoverChoice(parentId = null, e) {
       if (e) e.stopPropagation();
-      const name = prompt("請輸入專輯名稱：", "My Album");
+      const name = prompt("請輸入專輯名稱（中文）：", "My Album");
       if (!name) return;
+      const nameEn = prompt("請輸入專輯英文名稱（選填，留空則使用中文名稱）：", "");
 
       const choice = prompt("請選擇光碟圖示樣式：\n1. 經典純光碟\n2. 光碟機托盤＋自訂封面圖片", "2");
       let iconType = "pure";
@@ -2078,7 +2305,8 @@
         id: "album_" + Date.now(),
         parentId: parentId,
         type: "album",
-        name: name,
+        name: cleanCopySuffix(name),
+        name_en: nameEn ? cleanCopySuffix(nameEn) : "",
         iconType: iconType,
         icon: iconType === 'cover' ? ICON_DISC_DRIVE : ICON_DISC_PURE,
         coverBadge: coverBadge,
@@ -2166,11 +2394,16 @@
     let highestZ = 200;
     const minimizedWindows = {};
 
+    function bringWindowToFront(win) {
+      if (!win) return;
+      win.style.zIndex = ++highestZ;
+    }
+
     function openWindow(id) {
       const win = document.getElementById(id);
       if (!win) return;
       win.style.display = 'block';
-      win.style.zIndex = ++highestZ;
+      bringWindowToFront(win);
 
       const isMobile = window.innerWidth <= 768;
 
@@ -2217,9 +2450,49 @@
         currentOpenFolderId = null;
         folderHistory = [];
         folderForwardStack = [];
+      } else if (id === 'note-viewer-win') {
+        currentOpenNoteId = null;
       }
       delete minimizedWindows[id];
       updateTaskbar();
+    }
+
+    function closeTopActiveOverlay() {
+      const saveModal = document.getElementById('photo-save-modal');
+      if (saveModal && window.getComputedStyle(saveModal).display !== 'none') {
+        closePhotoSaveModal();
+        return;
+      }
+      const startMenu = document.getElementById('startMenu');
+      const langMenu = document.getElementById('langDropdownMenu');
+      let closedMenu = false;
+      if (startMenu && startMenu.style.display === 'block') {
+        startMenu.style.display = 'none';
+        closedMenu = true;
+      }
+      if (langMenu && langMenu.style.display === 'block') {
+        langMenu.style.display = 'none';
+        closedMenu = true;
+      }
+      if (closedMenu) return;
+
+      const openModals = Array.from(document.querySelectorAll('.win-modal')).filter(
+        (el) => window.getComputedStyle(el).display !== 'none'
+      );
+      if (openModals.length === 0) return;
+
+      openModals.sort((a, b) => {
+        const za = parseInt(window.getComputedStyle(a).zIndex, 10) || 0;
+        const zb = parseInt(window.getComputedStyle(b).zIndex, 10) || 0;
+        return zb - za;
+      });
+
+      const topWin = openModals[0];
+      if (topWin.id === 'media-gallery-win') closeGalleryViewer();
+      else if (topWin.id === 'embedded-wildwest-win') closeEmbeddedWildwestWindow();
+      else if (topWin.id === 'album-win') closeAlbumWindow();
+      else if (topWin.id === 'notification-modal-win') closeNotificationWindow();
+      else closeWindow(topWin.id);
     }
     
     function closeAlbumWindow(e) {
@@ -2286,6 +2559,7 @@
           transform: win.style.transform || 'translate(-50%, -50%)'
         };
         win.classList.add('maximized');
+        bringWindowToFront(win);
       }
     }
 
@@ -2410,9 +2684,10 @@
     }
 
     function addItem(type, parentId) {
-      const name = prompt("請輸入名稱：", "新項目");
+      const name = prompt("請輸入名稱（中文）：", "新項目");
       if (!name) return;
-      let icon = "", content = "", url = "", mediaUrl = "";
+      const nameEn = prompt("請輸入英文名稱（選填，留空則使用中文名稱）：", "");
+      let icon = "", content = "", content_en = "", url = "", mediaUrl = "";
 
       if (type === 'video') {
         const rawUrl = prompt("請貼上 YouTube 網址 或 Google 雲端影片共享連結：");
@@ -2425,14 +2700,30 @@
         mediaUrl = autoFormatMediaUrl(rawUrl, 'image');
         icon = mediaUrl;
       } else if (type === 'note') {
-        content = prompt("請輸入便利貼內文：", "寫下備忘...");
+        content = prompt("請輸入便利貼內文（中文）：", "寫下備忘...");
+        if (content === null) content = "";
+        const rawContentEn = prompt("請輸入便利貼英文內文（選填，留空則使用中文）：", "");
+        content_en = rawContentEn || "";
         icon = "https://win98icons.alexmeub.com/icons/png/notepad-5.png";
       } else if (type === 'link') {
         url = prompt("請輸入完整跳轉網址 (含 https://)：", "https://");
         icon = W_FORM_ICON;
       }
 
-      itemsData.push({ id: Date.now().toString(), parentId, type, name: cleanCopySuffix(name), icon, content, url, mediaUrl, pos: { x: 120, y: 120 } });
+      const newItem = {
+        id: Date.now().toString(),
+        parentId,
+        type,
+        name: cleanCopySuffix(name),
+        name_en: nameEn ? cleanCopySuffix(nameEn) : "",
+        icon,
+        content,
+        url,
+        mediaUrl,
+        pos: { x: 120, y: 120 }
+      };
+      if (type === 'note') newItem.content_en = content_en;
+      itemsData.push(newItem);
       saveState();
     }
 
@@ -2440,8 +2731,12 @@
       const item = itemsData.find(i => i.id === id);
       if (!item) return;
 
-      const newName = prompt("重新命名：", cleanCopySuffix(item.name));
+      const newName = prompt("重新命名（中文）：", cleanCopySuffix(item.name));
       if (newName) item.name = cleanCopySuffix(newName);
+
+      const currentEnName = item.name_en || (ITEM_NAMES_I18N[item.id] && ITEM_NAMES_I18N[item.id].en) || "";
+      const newNameEn = prompt("英文名稱（選填，留空則使用中文名稱）：", currentEnName);
+      if (newNameEn !== null) item.name_en = cleanCopySuffix(newNameEn);
 
       if (item.type === 'cd_standalone' || item.type === 'album' || item.type === 'folder') {
         const rawBadge = prompt("更改右下角光碟/資料夾封面照片網址 (支援 Google 雲端共享連結)：", item.coverBadge || "");
@@ -2467,8 +2762,11 @@
         const u = prompt("更改跳轉網址：", item.url);
         if (u) item.url = u;
       } else if (item.type === 'note') {
-        const c = prompt("更改便利貼內文：", item.content);
+        const c = prompt("更改便利貼內文（中文）：", item.content);
         if (c !== null) item.content = c;
+        const currentEnContent = item.content_en || (NOTE_CONTENT_I18N[item.id] && NOTE_CONTENT_I18N[item.id].en) || "";
+        const cEn = prompt("更改便利貼英文內文（選填）：", currentEnContent);
+        if (cEn !== null) item.content_en = cEn;
       }
 
       saveState();
@@ -2478,6 +2776,34 @@
     let photoScale = 1;
     let photoPanX = 0;
     let photoPanY = 0;
+    let galleryLoadToken = 0;
+    let galleryIframeTimer = null;
+
+    function showGalleryLoading() {
+      const loadingEl = document.getElementById('galleryLoadingOverlay');
+      const errorEl = document.getElementById('galleryErrorOverlay');
+      if (errorEl) errorEl.style.display = 'none';
+      if (loadingEl) loadingEl.style.display = 'flex';
+    }
+
+    function showGalleryError() {
+      const loadingEl = document.getElementById('galleryLoadingOverlay');
+      const errorEl = document.getElementById('galleryErrorOverlay');
+      if (loadingEl) loadingEl.style.display = 'none';
+      if (errorEl) errorEl.style.display = 'flex';
+    }
+
+    function hideGalleryStatus() {
+      const loadingEl = document.getElementById('galleryLoadingOverlay');
+      const errorEl = document.getElementById('galleryErrorOverlay');
+      if (loadingEl) loadingEl.style.display = 'none';
+      if (errorEl) errorEl.style.display = 'none';
+    }
+
+    function retryActiveGalleryItem(e) {
+      if (e) e.stopPropagation();
+      renderActiveGalleryItem();
+    }
 
     function updateStageCursorClass() {
       const stage = document.getElementById('gallerySwipeStage');
@@ -2533,6 +2859,9 @@
       if (currentGalleryIndex < 0 || currentGalleryIndex >= activeGalleryPlaylist.length) return;
       resetPhotoTransform();
 
+      const loadToken = ++galleryLoadToken;
+      clearTimeout(galleryIframeTimer);
+
       const item = activeGalleryPlaylist[currentGalleryIndex];
       const hasMultiple = activeGalleryPlaylist.length > 1;
       const countText = hasMultiple ? ` (${currentGalleryIndex + 1}/${activeGalleryPlaylist.length})` : '';
@@ -2547,16 +2876,40 @@
       const dlPhotoBtn = document.getElementById('btnDownloadPhoto');
       const toolbarRow = document.getElementById('galleryToolbarRow');
 
+      imgEl.onload = null;
+      imgEl.onerror = null;
+      iframeEl.onload = null;
+      videoEl.onloadstart = null;
+      videoEl.onwaiting = null;
+      videoEl.onloadeddata = null;
+      videoEl.oncanplay = null;
+      videoEl.onplaying = null;
+      videoEl.onerror = null;
+
       videoEl.pause();
-      videoEl.src = '';
-      iframeEl.src = '';
+      videoEl.removeAttribute('src');
+      videoEl.load();
+      iframeEl.src = 'about:blank';
 
       if (item.type === 'image') {
         stage.classList.remove('is-video-mode');
         iframeEl.style.display = 'none';
         videoEl.style.display = 'none';
         imgEl.style.display = 'block';
-        imgEl.src = item.mediaUrl;
+
+        showGalleryLoading();
+        imgEl.onload = () => {
+          if (loadToken !== galleryLoadToken) return;
+          hideGalleryStatus();
+        };
+        imgEl.onerror = () => {
+          if (loadToken !== galleryLoadToken) return;
+          showGalleryError();
+        };
+        imgEl.src = item.mediaUrl || '';
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          hideGalleryStatus();
+        }
 
         if (zoomHint) zoomHint.style.display = 'block';
         if (dlPhotoBtn) dlPhotoBtn.style.display = 'inline-flex';
@@ -2564,12 +2917,14 @@
       } else if (item.type === 'video') {
         stage.classList.add('is-video-mode');
         imgEl.style.display = 'none';
-        imgEl.src = '';
+        imgEl.removeAttribute('src');
         if (zoomHint) zoomHint.style.display = 'none';
         if (dlPhotoBtn) dlPhotoBtn.style.display = 'none';
 
-        const url = item.mediaUrl;
-        if (url.includes('drive.google.com') || url.includes('youtube.com') || url.includes('youtu.be')) {
+        const url = item.mediaUrl || '';
+        if (!url) {
+          showGalleryError();
+        } else if (url.includes('drive.google.com') || url.includes('youtube.com') || url.includes('youtu.be')) {
           let finalSrc = url;
           if (url.includes('youtube.com') || url.includes('youtu.be')) {
             let vid = url;
@@ -2579,10 +2934,35 @@
           }
           videoEl.style.display = 'none';
           iframeEl.style.display = 'block';
+          showGalleryLoading();
+          iframeEl.onload = () => {
+            if (loadToken !== galleryLoadToken) return;
+            clearTimeout(galleryIframeTimer);
+            hideGalleryStatus();
+          };
           iframeEl.src = finalSrc;
+          galleryIframeTimer = setTimeout(() => {
+            if (loadToken === galleryLoadToken) hideGalleryStatus();
+          }, 6000);
         } else {
           iframeEl.style.display = 'none';
           videoEl.style.display = 'block';
+          showGalleryLoading();
+          videoEl.onwaiting = () => {
+            if (loadToken !== galleryLoadToken) return;
+            showGalleryLoading();
+          };
+          const handleVideoReady = () => {
+            if (loadToken !== galleryLoadToken) return;
+            hideGalleryStatus();
+          };
+          videoEl.onloadeddata = handleVideoReady;
+          videoEl.oncanplay = handleVideoReady;
+          videoEl.onplaying = handleVideoReady;
+          videoEl.onerror = () => {
+            if (loadToken !== galleryLoadToken) return;
+            showGalleryError();
+          };
           videoEl.src = url;
           videoEl.play().catch(() => {});
         }
@@ -2605,12 +2985,29 @@
 
     function closeGalleryViewer(e) {
       if (e) e.stopPropagation();
+      galleryLoadToken++;
+      clearTimeout(galleryIframeTimer);
+      hideGalleryStatus();
+      const imgEl = document.getElementById('galleryPhotoDisplay');
       const iframeEl = document.getElementById('galleryIframe');
       const videoEl = document.getElementById('galleryVideo');
-      if (iframeEl) iframeEl.src = '';
+      if (imgEl) {
+        imgEl.onload = null;
+        imgEl.onerror = null;
+      }
+      if (iframeEl) {
+        iframeEl.onload = null;
+        iframeEl.src = '';
+      }
       if (videoEl) {
+        videoEl.onwaiting = null;
+        videoEl.onloadeddata = null;
+        videoEl.oncanplay = null;
+        videoEl.onplaying = null;
+        videoEl.onerror = null;
         videoEl.pause();
-        videoEl.src = '';
+        videoEl.removeAttribute('src');
+        videoEl.load();
       }
       closeWindow('media-gallery-win', e);
     }
@@ -2807,15 +3204,28 @@
       }, delayMs);
     }
 
-    function showNotificationBanner() {
+    function updateNotificationDisplayText() {
       const cfg = currentConfig.notification || MASTER_CONFIG.notification;
       const t = I18N[currentLang] || I18N["zh-TW"];
-      document.getElementById('notifTitleDisplay').innerText = t.notifTitle;
-      document.getElementById('notifContentDisplay').innerText = t.notifContent || cfg.content || "";
+      const titleText = currentLang === "en"
+        ? (cfg.title_en || cfg.title || t.notifTitle)
+        : (cfg.title || t.notifTitle);
+      const contentText = currentLang === "en"
+        ? (cfg.content_en || cfg.content || t.notifContent)
+        : (cfg.content || t.notifContent);
+      const titleEl = document.getElementById('notifTitleDisplay');
+      const contentEl = document.getElementById('notifContentDisplay');
+      if (titleEl) titleEl.innerText = titleText;
+      if (contentEl) contentEl.innerText = contentText;
+    }
+
+    function showNotificationBanner() {
+      const cfg = currentConfig.notification || MASTER_CONFIG.notification;
+      updateNotificationDisplayText();
 
       const notifWin = document.getElementById('notification-modal-win');
       notifWin.style.display = 'block';
-      notifWin.style.zIndex = ++highestZ;
+      bringWindowToFront(notifWin);
 
       if (!windowRestoreBounds['notification-modal-win']) {
         const isMobile = window.innerWidth <= 768;
@@ -2853,7 +3263,9 @@
       document.getElementById('cfgNotifDelay').value = cfg.delay !== undefined ? cfg.delay : 3;
       document.getElementById('cfgNotifDuration').value = cfg.duration !== undefined ? cfg.duration : 8;
       document.getElementById('cfgNotifTitle').value = cfg.title || "";
+      document.getElementById('cfgNotifTitleEn').value = cfg.title_en || "";
       document.getElementById('cfgNotifContent').value = cfg.content || "";
+      document.getElementById('cfgNotifContentEn').value = cfg.content_en || "";
 
       openWindow('notif-config-win');
     }
@@ -2864,7 +3276,9 @@
         delay: parseInt(document.getElementById('cfgNotifDelay').value, 10) || 0,
         duration: parseInt(document.getElementById('cfgNotifDuration').value, 10) || 0,
         title: document.getElementById('cfgNotifTitle').value.trim(),
-        content: document.getElementById('cfgNotifContent').value
+        title_en: document.getElementById('cfgNotifTitleEn').value.trim(),
+        content: document.getElementById('cfgNotifContent').value,
+        content_en: document.getElementById('cfgNotifContentEn').value
       };
       saveState();
       closeWindow('notif-config-win');
@@ -2963,6 +3377,10 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTopActiveOverlay();
+        return;
+      }
       const gWin = document.getElementById('media-gallery-win');
       if (gWin && gWin.style.display === 'block') {
         if (e.key === 'ArrowLeft') switchGalleryItem(-1);
@@ -2970,7 +3388,25 @@
       }
     });
 
-    window.addEventListener('resize', updateScrollBarUI);
+    let resizeRenderTimer = null;
+    function handleViewportResize() {
+      updateScrollBarUI();
+      clearTimeout(resizeRenderTimer);
+      resizeRenderTimer = setTimeout(() => {
+        renderDesktop();
+      }, 80);
+    }
+    window.addEventListener('resize', handleViewportResize);
+    window.addEventListener('orientationchange', handleViewportResize);
+
+    document.querySelectorAll('.win-modal').forEach((win) => {
+      const onFocus = (e) => {
+        if (e.target.closest('.title-bar-controls')) return;
+        bringWindowToFront(win);
+      };
+      win.addEventListener('mousedown', onFocus);
+      win.addEventListener('touchstart', onFocus, { passive: true });
+    });
 
     if (currentConfig.wallpaper) {
       document.body.style.backgroundImage = `url('${currentConfig.wallpaper}')`;
